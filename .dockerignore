@@ -1,0 +1,24 @@
+node_modules
+dist
+build
+coverage
+.nyc_output
+
+# Credenciales: las variables se configuran en Render
+.env
+.env.*
+*.pem
+*.key
+
+# Control de versiones, editor y archivos no necesarios en la imagen
+.git
+.gitignore
+.vscode
+.idea
+test
+*.md
+*.log
+logs
+.DS_Store
+Dockerfile
+.dockerignore

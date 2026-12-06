@@ -9,8 +9,10 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
         type: 'mysql',
+        // En producción: host y puerto de la Public Network (TCP Proxy) de Railway.
         host: configService.get<string>('DB_HOST', 'localhost'),
-        port: configService.get<number>('DB_PORT', 3306),
+        // Las variables de entorno llegan como texto: se convierte a número.
+        port: Number(configService.get('DB_PORT', 3306)),
         username: configService.get<string>('DB_USERNAME', 'root'),
         password: configService.get<string>('DB_PASSWORD', ''),
         database: configService.get<string>('DB_NAME', 'parcial_eventos_db'),

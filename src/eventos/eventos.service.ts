@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { EntityManager, Repository } from 'typeorm';
 import { CreateEventoDto } from './dto/create-evento.dto';
 import { Evento } from './entities/evento.entity';
 
@@ -37,5 +37,15 @@ export class EventosService {
   async descontarCupos(evento: Evento, cantidad: number): Promise<Evento> {
     evento.cupos -= cantidad;
     return this.eventoRepository.save(evento);
+  }
+
+  // Recibe el EntityManager para participar en la transacción de cancelación.
+  // increment() genera "SET cupos = cupos + N", una suma atómica en la BD.
+  async restaurarCupos(
+    manager: EntityManager,
+    eventoId: number,
+    cantidad: number,
+  ): Promise<void> {
+    await manager.increment(Evento, { id: eventoId }, 'cupos', cantidad);
   }
 }

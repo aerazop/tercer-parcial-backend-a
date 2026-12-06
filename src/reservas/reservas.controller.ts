@@ -1,4 +1,13 @@
-import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import {
   ApiBearerAuth,
   ApiOperation,
@@ -34,6 +43,33 @@ export class ReservasController {
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return this.reservasService.create(createReservaDto, user.id);
+  }
+
+  // JwtAuthGuard autentica (401) y RolesGuard exige rol USER o ADMIN.
+  // La validación de propietario se hace en el servicio (403).
+  @Patch(':id/cancelar')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Rol.USER, Rol.ADMIN)
+  @ApiBearerAuth()
+  @ApiOperation({
+    summary: 'Cancelar una reserva y restaurar los cupos (Propietario o ADMIN)',
+  })
+  @ApiResponse({ status: 200, description: 'Reserva cancelada exitosamente' })
+  @ApiResponse({
+    status: 400,
+    description: 'La reserva ya fue cancelada o el ID no es válido',
+  })
+  @ApiResponse({ status: 401, description: 'Token JWT ausente o inválido' })
+  @ApiResponse({
+    status: 403,
+    description: 'No eres el propietario de la reserva ni ADMIN',
+  })
+  @ApiResponse({ status: 404, description: 'Reserva no encontrada' })
+  cancelar(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.reservasService.cancelar(id, user);
   }
 
   @Get()
