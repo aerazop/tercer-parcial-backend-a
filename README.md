@@ -1,5 +1,7 @@
 # Parcial 3 - API RESTful de Eventos y Reservas (NestJS + MySQL + JWT)
 
+**Estudiante:** Alexis Erazo Paredes
+
 Proyecto base para el **Parcial 3 de Programación Backend**, desarrollado con **NestJS**, **TypeORM** conectado a **MySQL** mediante `ConfigService`, validación de DTOs con `class-validator`, autenticación y autorización con **JWT** (`Passport`), semilla automática de administrador y documentación interactiva con **Swagger**.
 
 ---
